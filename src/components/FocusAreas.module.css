@@ -1,0 +1,238 @@
+.focus {
+    background: var(--bg-cream);
+    position: relative;
+    overflow: hidden;
+}
+
+.decorCircle {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(221, 166, 58, 0.05) 0%, transparent 70%);
+    top: -200px;
+    right: -200px;
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    padding: 4rem 2rem;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.label {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: rgba(76, 159, 56, 0.1);
+    color: var(--color-sdg-green);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+}
+
+.title {
+    color: var(--text-dark);
+}
+
+.highlight {
+    color: var(--color-sdg-gold);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.tab:hover {
+    border-color: var(--tab-color);
+    color: var(--tab-color);
+}
+
+.tab.active {
+    background: var(--tab-color);
+    border-color: var(--tab-color);
+    color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tabIcon {
+    font-size: 1.25rem;
+}
+
+/* Tab Content */
+.tabContent {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tabGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.tabInfo {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.tabTitle {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.tabDescription {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.initiatives {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.initiative {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    color: var(--text-dark);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.initiative:last-child {
+    border-bottom: none;
+}
+
+.checkIcon {
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+/* SDG Grid */
+.sdgGrid {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.sdgTitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.sdgCards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.sdgCard {
+    background: linear-gradient(135deg, var(--bg-light) 0%, white 100%);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.sdgCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--sdg-color);
+}
+
+.sdgNumber {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--sdg-color);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.sdgName {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+    .tabGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .sdgCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tabs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tab {
+        justify-content: center;
+    }
+
+    .content {
+        padding: 3rem 1rem;
+    }
+}

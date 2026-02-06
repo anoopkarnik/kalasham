@@ -1,0 +1,212 @@
+.hero {
+    background: linear-gradient(135deg, #0a1628 0%, #142238 50%, #1a3a5c 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Particles Animation */
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(221, 166, 58, 0.6);
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Content */
+.content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+/* Logo */
+.logoWrapper {
+    position: relative;
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease-out;
+}
+
+.logoGlow {
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle, rgba(221, 166, 58, 0.3) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+    border-radius: 50%;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.logo {
+    width: clamp(200px, 35vw, 400px);
+    height: auto;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 30px rgba(221, 166, 58, 0.4));
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Typography */
+.title {
+    color: white;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 1s ease 0.2s forwards;
+    opacity: 0;
+}
+
+.highlight {
+    background: linear-gradient(90deg, var(--color-sdg-gold), var(--color-sdg-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    max-width: 700px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 1s ease 0.4s forwards;
+    opacity: 0;
+}
+
+/* CTA Buttons */
+.cta {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 1s ease 0.6s forwards;
+    opacity: 0;
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.cta a:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* Scroll Indicator */
+.scrollIndicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeIn 1s ease 1s forwards;
+    opacity: 0;
+}
+
+.scrollIndicator:hover {
+    color: var(--color-sdg-gold);
+}
+
+.scrollText {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+.scrollIcon {
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .content {
+        padding: 1rem;
+    }
+
+    .cta {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .cta a {
+        width: 100%;
+        justify-content: center;
+    }
+}
