@@ -1,0 +1,17 @@
+**/node_modules
+**/.next*
+**/.turbo
+**/.vercel
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.agents
+.claude
+.codex
+.superpowers
+.playwright-mcp
+**/coverage
+**/*.tsbuildinfo
+**/*debug.log*
+**/*.pem
